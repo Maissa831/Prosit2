@@ -2,7 +2,7 @@ package tn.esprit.gestionzoo.entities;
 
 public class Zoo {
     private static final int MAX_ANIMALS = 25;
-    private static final int nbrCages = 25;
+    private static final int nbrCages = 3;
     private Animal[] animals;
     private String name;
     private String city;
@@ -73,19 +73,18 @@ public class Zoo {
         return "Zoo{name='" + name + "', city='" + city + "', nbrCages=" + nbrCages + "}";
     }
 
-    public boolean addAnimal(Animal animal) {
+    public void addAnimal(Animal animal) throws ZooFullException {
         if (animal == null) {
-            return false;
+            return;
         }
-        if (isZooFull()) {                 // 17
-            return false;
+        if (isZooFull()) {
+            throw new ZooFullException("The zoo is full, " + animal.getName() + " cannot be added.");
         }
         if (searchAnimal(animal) != -1) {
-            return false;
+            return;
         }
         animals[animalCount] = animal;
         animalCount++;
-        return true;
     }
 
     public void displayAnimals() {

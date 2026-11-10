@@ -9,7 +9,7 @@ public class Animal {
     public Animal() {
     }
 
-    public Animal(String family, String name, int age, boolean isMammal) {
+    public Animal(String family, String name, int age, boolean isMammal) throws InvalidAgeException {
         this.family = family;
         this.name = name;
         setAge(age);
@@ -23,12 +23,11 @@ public class Animal {
     public void setName(String name) { this.name = name; }
 
     public int getAge() { return age; }
-    public void setAge(int age) {
-        if (age >= 0) {
-            this.age = age;
-        } else {
-            System.out.println("Error: an animal cannot have a negative age.");
+    public void setAge(int age) throws InvalidAgeException {
+        if (age < 0) {
+            throw new InvalidAgeException("An animal cannot have a negative age: " + age);
         }
+        this.age = age;
     }
 
     public boolean isMammal() { return isMammal; }
