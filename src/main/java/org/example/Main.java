@@ -1,7 +1,9 @@
 package tn.esprit.gestionzoo.main;
 
 import tn.esprit.gestionzoo.entities.Animal;
+import tn.esprit.gestionzoo.entities.Aquatic;
 import tn.esprit.gestionzoo.entities.Dolphin;
+import tn.esprit.gestionzoo.entities.Food;
 import tn.esprit.gestionzoo.entities.InvalidAgeException;
 import tn.esprit.gestionzoo.entities.Penguin;
 import tn.esprit.gestionzoo.entities.Terrestrial;
@@ -85,6 +87,20 @@ public class Main {
             System.out.println(d1.equals(d2));
             System.out.println(d1 == d2);
             System.out.println(d1.equals(dolphin2));
+
+            Aquatic aquaticTest = new Dolphin("Delphinidae", "Flipper", 8, true, "Ocean", 35.5f);
+            Penguin penguinTest = new Penguin("Spheniscidae", "Pingu", 4, false, "Antarctic", 120.0f);
+            Terrestrial terrestrialTest = new Terrestrial("Felidae", "Leo", 5, true, 4);
+
+            aquaticTest.eatMeat(Food.MEAT);
+            aquaticTest.eatMeat(Food.PLANT);
+
+            penguinTest.eatMeat(Food.MEAT);
+
+            terrestrialTest.eatMeat(Food.MEAT);
+            terrestrialTest.eatPlant(Food.PLANT);
+            terrestrialTest.eatPlantAndMeet(Food.BOTH);
+            terrestrialTest.eatPlant(Food.MEAT);
 
             Animal bad = new Animal("Test", "Bad", -3, true);
 

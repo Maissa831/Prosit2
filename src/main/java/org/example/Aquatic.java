@@ -1,6 +1,6 @@
 package tn.esprit.gestionzoo.entities;
 
-public abstract class Aquatic extends Animal {
+public abstract class Aquatic extends Animal implements Carnivore<Food> {
     private String habitat;
 
     public Aquatic(String family, String name, int age, boolean isMammal, String habitat) throws InvalidAgeException {
@@ -42,5 +42,14 @@ public abstract class Aquatic extends Animal {
     @Override
     public int hashCode() {
         return java.util.Objects.hash(getName(), getAge(), habitat);
+    }
+
+    @Override
+    public void eatMeat(Food meat) {
+        if (meat == Food.MEAT) {
+            System.out.println(getName() + " is eating meat.");
+        } else {
+            System.out.println(getName() + " can only eat meat.");
+        }
     }
 }
